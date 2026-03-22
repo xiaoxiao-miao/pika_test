@@ -55,7 +55,7 @@ try:
             logger.info(f"检测到的设备: {devices}")
             
             # 检查是否存在WM0设备，如果没有则重试
-            target_device = "WM0"
+            target_device = "T20"
             retry_count = 0
             max_retries = 10
             

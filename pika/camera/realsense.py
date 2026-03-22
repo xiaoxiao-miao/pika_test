@@ -56,14 +56,22 @@ class RealSenseCamera:
             self.config = self.rs.config()
             
             # 配置流
-            self.config.enable_device(self.serial_number)
+            if self.serial_number:
+                self.config.enable_device(self.serial_number)
             self.config.enable_stream(self.rs.stream.depth, self.camera_width, self.camera_height, self.rs.format.z16, self.camera_fps)
             self.config.enable_stream(self.rs.stream.color, self.camera_width, self.camera_height, self.rs.format.bgr8, self.camera_fps)
             
             # 启动管道
             self.pipeline.start(self.config)
-            
             self.is_connected = True
+            
+            # 丢弃前几帧，等待相机曝光稳定
+            for _ in range(5):
+                try:
+                    self.pipeline.wait_for_frames(timeout_ms=10000)
+                except Exception:
+                    pass
+            
             logger.info(f"成功连接到RealSense相机，设备序列号: {self.serial_number}")
             return True
         except Exception as e:

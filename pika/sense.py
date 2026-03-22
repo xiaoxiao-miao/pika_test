@@ -40,6 +40,15 @@ class Sense:
             'rad': 0.0
         }
         
+        # IMU数据
+        self.imu_data = {
+            'acc': [0.0, 0.0, 0.0],
+            'gyr': [0.0, 0.0, 0.0],
+            'pitch': 0.0,
+            'roll': 0.0,
+            'yaw': 0.0
+        }
+        
         # 命令状态
         self.command_state = 0
         
@@ -140,6 +149,17 @@ class Sense:
                         'rad': encoder.get('rad', 0.0)
                     }
                 
+                # 处理IMU数据
+                if 'IMU' in data:
+                    imu = data['IMU']
+                    self.imu_data = {
+                        'acc':   imu.get('acc',   [0.0, 0.0, 0.0]),
+                        'gyr':   imu.get('gyr',   [0.0, 0.0, 0.0]),
+                        'pitch': imu.get('pitch', 0.0),
+                        'roll':  imu.get('roll',  0.0),
+                        'yaw':   imu.get('yaw',   0.0)
+                    }
+                
                 # 处理命令状态
                 if 'Command' in data:
                     self.command_state = data['Command']
@@ -183,6 +203,24 @@ class Sense:
         
         with self.data_lock:
             return self.encoder_data.copy()
+    
+    def get_imu_data(self):
+        """
+        获取IMU数据
+        
+        返回:
+            dict: IMU数据，包含以下字段：
+                - acc  (list[float]): 加速度计 [x, y, z]，单位 m/s²
+                - gyr  (list[float]): 陀螺仪   [x, y, z]，单位 rad/s
+                - pitch (float): 俯仰角，单位 °
+                - roll  (float): 横滚角，单位 °
+                - yaw   (float): 偏航角，单位 °
+        """
+        if not self.is_connected:
+            logger.warning("设备未连接，返回默认IMU数据")
+        
+        with self.data_lock:
+            return self.imu_data.copy()
     
     def get_command_state(self):
         """

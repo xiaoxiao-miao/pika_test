@@ -201,7 +201,7 @@ try:
             logger.info("等待设备初始化完成...")
             time.sleep(2.0)
             
-            target_device = "WM0"
+            target_device = "T20"
             max_retries = 10
             retry_count = 0
             # 设备连接检查逻辑... 

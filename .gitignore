@@ -1,5 +1,31 @@
-__pycache__
-/.vscode
-build
-dist
-*.egg-info
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE
+/.vscode/
+.idea/
+
+# Test images (generated during testing)
+*.jpg
+*.png
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -9,13 +9,13 @@ Pika Sense 示例代码
 import time
 import cv2
 import numpy as np
-from pika import sense
+from pika.sense import Sense
 
 
 def main():
     # 创建 Sense 对象并连接
     print("正在连接 Pika Sense 设备...")
-    my_sense = sense('/dev/ttyUSB81')  # 请根据实际情况修改串口路径,默认参数为：/dev/ttyUSB0
+    my_sense = Sense('/dev/ttyUSB0')  # 请根据实际情况修改串口路径,默认参数为：/dev/ttyUSB0
     
     if not my_sense.connect():
         print("连接 Pika Sense 设备失败，请检查设备连接和串口路径")
@@ -26,9 +26,9 @@ def main():
     # 设置相机参数
     my_sense.set_camera_param(640, 480, 30)
     # 设置 Fisheye 相机索引
-    my_sense.set_fisheye_camera_index(81)
+    my_sense.set_fisheye_camera_index(6)
     # 设置 Realsense 相机序列号
-    my_sense.set_realsense_serial_number('230322270988')
+    my_sense.set_realsense_serial_number('230322270329')
     
     #  获取鱼眼相机对象
     fisheye_camera = my_sense.get_fisheye_camera()

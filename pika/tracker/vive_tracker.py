@@ -235,6 +235,8 @@ class ViveTracker:
                 pose_data = pose_obj[0]  # 位姿数据
                 timestamp = pose_obj[1]  # 时间戳
                 
+                print(f"设备 {device_name} 更新位姿数据:位置 {pose_data.Pos[0]:.6f}, {pose_data.Pos[1]:.6f}, {pose_data.Pos[2]:.6f} ")
+                
                 # 将位姿数据转换为矩阵
                 # 注意：pysurvive 里获取的四元素顺序为：[w,x,y,z]，在下面的操作中转换为[x,y,z,w]
                 origin_mat = xyzQuaternion2matrix(

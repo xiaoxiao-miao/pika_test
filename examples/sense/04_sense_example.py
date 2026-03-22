@@ -9,12 +9,12 @@ Pika Sense 示例代码
 import time
 import cv2
 import numpy as np
-from pika import sense
+from pika.sense import Sense
 
 def main():
     # 创建 Sense 对象并连接
     print("正在连接 Pika Sense 设备...")
-    my_sense = sense('/dev/ttyUSB81')  # 请根据实际情况修改串口路径,默认参数为：/dev/ttyUSB0
+    my_sense = Sense('/dev/ttyUSB0')  # 请根据实际情况修改串口路径,默认参数为：/dev/ttyUSB0
     
     if not my_sense.connect():
         print("连接 Pika Sense 设备失败，请检查设备连接和串口路径")
@@ -25,9 +25,9 @@ def main():
     # 设置相机参数
     my_sense.set_camera_param(640, 480, 30)
     # 设置 Fisheye 相机索引
-    my_sense.set_fisheye_camera_index(81)
+    my_sense.set_fisheye_camera_index(6)
     # 设置 Realsense 相机序列号
-    my_sense.set_realsense_serial_number('230322270988')
+    my_sense.set_realsense_serial_number('230322270329')
     
     try:
         # 循环获取数据
@@ -37,6 +37,17 @@ def main():
             print("\n--- 编码器数据 ---")
             print(f"角度: {encoder_data['angle']:.2f}°")
             print(f"弧度: {encoder_data['rad']:.2f} rad")
+            
+            # 获取IMU数据
+            imu_data = my_sense.get_imu_data()
+            print("\n--- IMU 数据 ---")
+            acc = imu_data['acc']
+            gyr = imu_data['gyr']
+            print(f"加速度 acc  [x,y,z]: {acc[0]:8.4f}  {acc[1]:8.4f}  {acc[2]:8.4f}  m/s²")
+            print(f"陀螺仪 gyr  [x,y,z]: {gyr[0]:8.4f}  {gyr[1]:8.4f}  {gyr[2]:8.4f}  rad/s")
+            print(f"俯仰角 pitch: {imu_data['pitch']:8.4f} °")
+            print(f"横滚角 roll : {imu_data['roll']:8.4f} °")
+            print(f"偏航角 yaw  : {imu_data['yaw']:8.4f} °")
             
             # 获取命令状态
             command_state = my_sense.get_command_state()
